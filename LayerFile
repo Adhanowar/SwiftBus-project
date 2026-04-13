@@ -1,0 +1,16 @@
+FROM vm/ubuntu:18.04
+
+# Install Python
+RUN apt-get update && apt-get install -y python3 python3-pip
+
+# Copy your GitHub files into the VM
+COPY . .
+
+# Install the libraries from your requirements.txt
+RUN pip3 install -r requirements.txt
+
+# Open the port for your website
+EXPOSE WEBSITE localhost:5000
+
+# Run your backend in the background
+RUN BACKGROUND python3 app.py
